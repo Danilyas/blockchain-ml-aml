@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env
+# Исходные данные Elliptic (CC BY-NC-ND 4.0) и временные БД SQLite не публикуются в Git
+data/raw/
+data/interim/
+bench/*.db
+bench/*.db-wal
+bench/*.db-shm

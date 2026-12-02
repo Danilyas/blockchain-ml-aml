@@ -1,0 +1,5 @@
+# Единые окончания строк LF для кода и CSV (защита контрольных сумм SHA-256)
+* text=auto eol=lf
+results/*.csv -text
+results/*.json -text
+*.png binary
