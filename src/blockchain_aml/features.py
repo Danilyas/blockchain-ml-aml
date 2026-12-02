@@ -8,7 +8,7 @@ def build_adjacency(n_nodes: int, src: np.ndarray, dst: np.ndarray) -> tuple[lis
     """Строит списки входящих и исходящих соседей."""
     out_adj: list[list[int]] = [[] for _ in range(n_nodes)]
     in_adj: list[list[int]] = [[] for _ in range(n_nodes)]
-    for u, v in zip(src.tolist(), dst.tolist()):
+    for u, v in zip(src.tolist(), dst.tolist(), strict=False):
         out_adj[u].append(v)
         in_adj[v].append(u)
     return out_adj, in_adj

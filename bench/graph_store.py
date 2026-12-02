@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import sqlite3
 from pathlib import Path
+
 import numpy as np
 
 
@@ -48,7 +49,7 @@ class MemoryGraphStore:
         self.illicit = illicit_mask
         out_adj: list[list[int]] = [[] for _ in range(n_nodes)]
         in_adj: list[list[int]] = [[] for _ in range(n_nodes)]
-        for u, v in zip(src.tolist(), dst.tolist()):
+        for u, v in zip(src.tolist(), dst.tolist(), strict=False):
             out_adj[u].append(v)
             in_adj[v].append(u)
         self.out_adj = out_adj
@@ -98,7 +99,7 @@ class SQLiteGraphStore:
         conn.execute("PRAGMA synchronous=OFF;")
         conn.execute("DROP TABLE IF EXISTS edges;")
         conn.execute("CREATE TABLE edges (src INTEGER NOT NULL, dst INTEGER NOT NULL);")
-        conn.executemany("INSERT INTO edges (src, dst) VALUES (?, ?);", zip(src.tolist(), dst.tolist()))
+        conn.executemany("INSERT INTO edges (src, dst) VALUES (?, ?);", zip(src.tolist(), dst.tolist(), strict=False))
         conn.execute("CREATE INDEX idx_edges_src ON edges(src);")
         conn.execute("CREATE INDEX idx_edges_dst ON edges(dst);")
         conn.commit()

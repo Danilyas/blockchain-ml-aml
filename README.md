@@ -1,6 +1,6 @@
 # blockchain-ml-aml
 
-[![CI](https://github.com/<USERNAME>/blockchain-ml-aml/actions/workflows/ci.yml/badge.svg)](https://github.com/<USERNAME>/blockchain-ml-aml/actions/workflows/ci.yml)
+[![CI](https://github.com/Danilyas/blockchain-ml-aml/actions/workflows/ci.yml/badge.svg)](https://github.com/Danilyas/blockchain-ml-aml/actions/workflows/ci.yml)
 
 Воспроизводимый исследовательский конвейер и системный бенчмарк для проекта
 **«Исследование и разработка AI-модели для анализа блокчейн-транзакций на основе методов машинного обучения»**
@@ -45,7 +45,7 @@ blockchain-ml-aml/
 ## Настройка окружения
 
 ```bash
-git clone https://github.com/<USERNAME>/blockchain-ml-aml.git
+git clone https://github.com/Danilyas/blockchain-ml-aml.git
 cd blockchain-ml-aml
 ```
 

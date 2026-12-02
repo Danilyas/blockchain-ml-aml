@@ -18,9 +18,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import numpy as np
-from sklearn.ensemble import RandomForestClassifier
-
 from graph_store import MemoryGraphStore, SQLiteGraphStore, generate_transaction_graph
+from sklearn.ensemble import RandomForestClassifier
 
 
 class ScoringEngine:

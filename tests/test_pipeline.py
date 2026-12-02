@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import unittest
+
 import numpy as np
 
 from blockchain_aml.data import generate_synthetic_blockchain, temporal_split
@@ -103,7 +104,7 @@ class TestBlockchainAMLPipeline(unittest.TestCase):
     def test_10_holm_correction_monotone_and_bounded(self):
         adj = holm_correction([0.01, 0.04, 0.03, 0.5])
         expected = [0.04, 0.09, 0.09, 0.5]
-        for a, e in zip(adj, expected):
+        for a, e in zip(adj, expected, strict=False):
             self.assertAlmostEqual(a, e, places=6)
         self.assertTrue(all(0.0 <= p <= 1.0 for p in adj))
 

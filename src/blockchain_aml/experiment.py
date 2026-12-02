@@ -21,7 +21,8 @@ def make_model(algo: str, seed: int):
     if algo == "LR":
         return LogisticRegression(max_iter=500, class_weight="balanced", random_state=seed)
     if algo == "RF":
-        return RandomForestClassifier(n_estimators=60, max_depth=10, class_weight="balanced", random_state=seed, n_jobs=1)
+        return RandomForestClassifier(n_estimators=60, max_depth=10, class_weight="balanced",
+            random_state=seed, n_jobs=1)
     if algo == "GB":
         return GradientBoostingClassifier(n_estimators=60, max_depth=3, random_state=seed)
     raise ValueError(f"Unknown algorithm: {algo}")
@@ -96,7 +97,7 @@ def run_smoke_experiment(config_path: str | Path, out_dir: str | Path) -> dict:
         raw_p.append(res["p_value"])
 
     adj_p = holm_correction(raw_p)
-    for algo, p_adj in zip(cfg["algorithms"], adj_p):
+    for algo, p_adj in zip(cfg["algorithms"], adj_p, strict=False):
         stats_out[algo]["p_holm"] = round(p_adj, 6)
 
     (out / "smoke_stats.json").write_text(json.dumps(stats_out, indent=2) + "\n", encoding="utf-8")
