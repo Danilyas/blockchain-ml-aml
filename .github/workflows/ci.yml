@@ -1,0 +1,63 @@
+# Непрерывная интеграция: проверка стиля, модульные тесты, воспроизведение, сборка Docker
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: Проверка стиля (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install ruff==0.6.9
+      - run: ruff check .
+
+  test:
+    name: Модульные тесты (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -v
+
+  reproduce:
+    name: Воспроизведение контрольного эксперимента
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt && pip install -e .
+      - name: Запуск контрольного эксперимента (A vs A+G)
+        run: python -m blockchain_aml.experiment --config configs/experiment.json --out results
+      - name: Проверка детерминированности (повторный прогон)
+        run: |
+          python -m blockchain_aml.experiment --config configs/experiment.json --out /tmp/repro_check
+          diff -u results/smoke_runs.csv /tmp/repro_check/smoke_runs.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smoke-experiment-results
+          path: results/
+
+  docker:
+    name: Сборка и проверка контейнера (Docker)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t blockchain-ml-aml .
+      - run: docker run --rm blockchain-ml-aml
