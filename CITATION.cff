@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Если вы используете этот код, пожалуйста, процитируйте проект следующим образом."
+title: "blockchain-ml-aml: Вклад графовых признаков окрестности в обнаружение нелегитимных блокчейн-транзакций"
+authors:
+  - family-names: "Аубакиров"
+    given-names: "Данильяс"
+    affiliation: "Satbayev University"
+version: "1.0.0"
+date-released: "2026-12-02"
+license: MIT
