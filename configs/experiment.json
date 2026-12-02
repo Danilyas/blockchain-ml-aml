@@ -1,0 +1,17 @@
+{
+  "n_nodes": 1000,
+  "n_timesteps": 20,
+  "n_features": 16,
+  "algorithms": [
+    "LR",
+    "RF",
+    "GB"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}
