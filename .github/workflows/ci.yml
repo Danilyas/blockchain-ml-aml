@@ -53,6 +53,22 @@ jobs:
           name: smoke-experiment-results
           path: results/
 
+  real-results:
+    name: Проверка результатов на реальных данных (без загрузки данных)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt && pip install -e .
+      - name: Сверка контрольных сумм опубликованных результатов
+        run: cd results/real && sha256sum -c SHA256SUMS
+      - name: Построение рисунков статьи из опубликованных CSV
+        run: python analysis/real_figures.py --real results/real --smoke results --out /tmp/figures
+
   docker:
     name: Сборка и проверка контейнера (Docker)
     needs: test

@@ -1,0 +1,19 @@
+{
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "algorithms": ["LR", "RF", "GB"],
+  "n_jobs": 6,
+  "elliptic": {
+    "raw_dir": "data/raw/elliptic",
+    "val_first_step": 30,
+    "train_last_step": 34,
+    "n_agg_cols": 10,
+    "feature_sets": ["A", "A+G", "A+Gs", "AF", "AF+Gs"]
+  },
+  "ethereum": {
+    "path": "data/raw/ethereum/Complete.csv",
+    "n_folds": 5,
+    "inner_val_share": 0.2,
+    "feature_sets": ["A", "A+G"]
+  },
+  "importance": {"seed": 0, "n_repeats": 10}
+}

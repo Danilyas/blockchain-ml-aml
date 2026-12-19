@@ -1,4 +1,4 @@
-.PHONY: lint test reproduce bench all
+.PHONY: lint test reproduce bench data real figures microbench all
 
 lint:
 	ruff check .
@@ -12,4 +12,16 @@ reproduce:
 bench:
 	python bench/run_bench.py
 
-all: test reproduce
+data:
+	python -m blockchain_aml.download --dataset all
+
+real: data
+	python -m blockchain_aml.real_experiment --config configs/real_experiment.json --out results/real
+
+figures:
+	python analysis/real_figures.py --real results/real --smoke results --out results/real/figures
+
+microbench: data
+	python bench/real_graph_microbench.py --out results/real/microbench.json
+
+all: test reproduce figures

@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "blockchain-ml-aml"
-version = "1.0.0"
+version = "1.1.0"
 description = "Оценка вклада графовых признаков окрестности в обнаружение нелегитимных блокчейн-транзакций"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 authors = [{ name = "Аубакиров Данильяс" }]
-dependencies = ["numpy", "scipy", "scikit-learn", "matplotlib"]
+dependencies = ["numpy", "scipy", "scikit-learn", "matplotlib", "pandas"]
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]

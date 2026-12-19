@@ -6,6 +6,8 @@ COPY src/ ./src/
 COPY tests/ ./tests/
 COPY configs/ ./configs/
 COPY bench/ ./bench/
+COPY analysis/ ./analysis/
+COPY results/ ./results/
 
 RUN pip install --no-cache-dir -r requirements.txt && pip install --no-cache-dir -e .
 

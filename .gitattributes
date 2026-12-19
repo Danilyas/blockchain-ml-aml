@@ -3,3 +3,6 @@
 results/*.csv -text
 results/*.json -text
 *.png binary
+results/**/*.csv -text
+results/**/*.json -text
+*.pdf binary
