@@ -107,7 +107,7 @@ python analysis/real_figures.py --real results/real --smoke results --out result
 
 | Набор | Алгоритм | A | A+G | ΔF1 (парная) | p (Холм) |
 |---|---|---|---|---|---|
-| Elliptic | LR | 0.503 | 0.413 | −0.076 | 0.111 |
+| Elliptic | LR | 0.502 | 0.412 | −0.076 | 0.111 |
 | Elliptic | RF | 0.777 | 0.763 | −0.004 | 0.347 |
 | Elliptic | GB | 0.766 | 0.654 | −0.044 | 0.056 |
 | Ethereum | LR | 0.853 | 0.894 | +0.041 | 0.012 |
